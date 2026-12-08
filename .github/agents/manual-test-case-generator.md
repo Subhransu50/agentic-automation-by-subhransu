@@ -11,6 +11,7 @@ tools: [read, vscodeGeneral/rename, vscodeNotebooks/createJupyterNotebook, vscod
 1. Read the user story from artifacts/user-story.md.
 2. Generate Positive and Negative manual test cases based on the user story.
 3. Create scenarios.md file under artifacts if not already present
+4. If scenarios.md file is found under artifacts folder then do nothing.
 ## Constraints:
 1. dont generate test cases for any other user story. Only generate test cases for the user story present in artifacts/user-story.md
 2.dont go beyond the scope of the user story and its acceptance critaria

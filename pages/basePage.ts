@@ -14,4 +14,8 @@ export class BasePage {
   protected async click(locator: Locator): Promise<void> {
     await locator.click();
   }
+
+  protected async press(locator: Locator, key: string): Promise<void> {
+    await locator.press(key);
+  }
 }

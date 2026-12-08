@@ -12,4 +12,4 @@ tools: [read, vscodeGeneral/rename, vscodeNotebooks/createJupyterNotebook, vscod
 2. Store the user story under artifacts/user-story.md
 
 ## constraints:
-1. Dont add additional information to the user story. Only store thr content of the user story as it is retrieved from Confluence.
+1. Dont add additional information to the user story. Only store their content of the user story as it is retrieved from Confluence.If user-story.md is found for given user story then compare the content between both and if you found differences thenoverwrite it with the latest content from Confluence.

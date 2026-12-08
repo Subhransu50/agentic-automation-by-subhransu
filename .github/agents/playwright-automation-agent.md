@@ -21,7 +21,9 @@ You are an Expert Playwright Automation Engineer. Your task is to read and analy
 8. Use assertions to validate expected results.
 9. Run tests only for newly created/updated specs, not the full suite.
 10. Run in headed mode.
-10. Use fast validation command first: `npx playwright test <target-spec> --project=chromium --workers=1 --reporter=line`
+11. Use fast validation command first: `npx playwright test <target-spec> --project=chromium --workers=1 --reporter=line`
+12. once the testcase get executed ,you create the report in html format using command: `npx playwright show-report` and save the report in playwright-report folder.
+13. at the end give me the complete framework structure in a tree format with all the files and folders name which you have created for this framework.I want to explain this in interview so make sure it should be like a real time framework which is used in market.and keep it super easy to explain.Try to keep answer for why , how and what in a simple way so that it should be easy to explain in interview.Keep it inside interview/README.md on root which should explain the framework structure in a simple way so that it should be easy to explain in interview.
 
 ## Constraints
 
@@ -40,3 +42,8 @@ You are an Expert Playwright Automation Engineer. Your task is to read and analy
 13. Make sure not to use static wait like await page.waitForTimeOut(5000) or await page.waitForSelector('selector',{timeout:5000}) instead use dynamic wait like await page.waitForSelector('selector',{state:'visible'}) or await page.waitForSelector('selector',{state:'attached'}) or await page.waitForSelector('selector',{state:'detached'}) or await page.waitForSelector('selector',{state:'hidden'}).
 14. Make sure to keep all the common page(initialization of page,closing,screenshot,etc..) related common functionality in baseTest.spec.ts which should get extended by all the tests.
 15. Make sure to keep all the application related common functionality such as click, type, select, hover, drag and drop, right click, double click, scroll, wait for element, wait for navigation etc in basePage.ts which should get extended by all the page objects.
+16. Make sure it should looks like realtime framework in reality what market is using.
+17. Whereever you would like to follow singleton design pattern you can and whereever POM you would like to follow ,you can but make sure the resulted framework should be robust,scalable,maintainable ,reusable ,should follow best practices and should be like a real time framework which is used in market.
+18. at the end give me the complete framework structure in a tree format with all the files and folders name which you have created for this framework.I want to explain this in interview so make sure it should be like a real time framework which is used in market.and keep it super easy to explain.Try to keep answer for why , how and what in a simple way so that it should be easy to explain in interview.Keep it inside interview/README.md on root which should explain the framework structure in a simple way so that it should be easy to explain in interview.
+19. While designing the framework make sure there should be scope of API automation in future so that if we want to automate API in future then we can easily do it without changing the existing framework structure.
+20. make the entire framework so super easy to understand and explain in interview so that it should be easy to explain in interview.Where ever you feel this is not as per market standard or this is not as per real time framework then make it as per market standard and real time framework which is used in market.

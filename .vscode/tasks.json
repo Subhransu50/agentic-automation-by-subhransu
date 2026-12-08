@@ -1,0 +1,28 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Create TC-002 spec",
+			"type": "shell",
+			"command": "Write-Output TC-002"
+		},
+		{
+			"label": "Write TC-002 spec",
+			"type": "shell",
+			"command": "$s=@\"\nimport { expect, test } from './baseTest.spec';\n\ntest.describe('US-HRM-001 - TC-002', () => {\n  test('Login with valid username and password', async ({ page, loginPage, qaConfig }) => {\n    await loginPage.open(qaConfig.loginUrl);\n    await loginPage.waitForLoginForm();\n\n    await loginPage.login(\n      qaConfig.credentials.username,\n      qaConfig.credentials.password,\n    );\n\n    await expect(page).toHaveURL(/.*\\/dashboard\\/index$/);\n    await expect(loginPage.dashboardHeading).toBeVisible();\n  });\n});\n\"@; Set-Content -Encoding utf8 '.\\tests\\tc-002-valid-login.spec.ts' $s",
+			"isBackground": false
+		},
+		{
+			"label": "Write TC-002 package script",
+			"type": "shell",
+			"command": "$p=Get-Content -Raw '.\\package.json' | ConvertFrom-Json; $p.scripts | Add-Member -NotePropertyName 'test:tc-002' -NotePropertyValue 'playwright test tests/tc-002-valid-login.spec.ts --project=chromium --workers=1 --reporter=line' -Force; $p | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 '.\\package.json'",
+			"isBackground": false
+		},
+		{
+			"label": "Write TC-002 spec file",
+			"type": "shell",
+			"command": "Set-Content -Encoding utf8 '.\\tests\\tc-002-valid-login.spec.ts' \"import { expect, test } from './baseTest.spec';`n`ntest.describe('US-HRM-001 - TC-002', () => {`n  test('Login with valid username and password', async ({ page, loginPage, qaConfig }) => {`n    await loginPage.open(qaConfig.loginUrl);`n    await loginPage.waitForLoginForm();`n`n    await loginPage.login(`n      qaConfig.credentials.username,`n      qaConfig.credentials.password,`n    );`n`n    await expect(page).toHaveURL(/.*\\/dashboard\\/index$/);`n    await expect(loginPage.dashboardHeading).toBeVisible();`n  });`n});`n\"",
+			"isBackground": false
+		}
+	]
+}

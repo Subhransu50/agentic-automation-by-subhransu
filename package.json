@@ -1,18 +1,21 @@
-{
-  "name": "orangehrm",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "build": "tsc --noEmit",
-    "test:tc-001": "playwright test tests/tc-001-login-page-opens.spec.ts --project=chromium --workers=1 --reporter=line"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "devDependencies": {
-    "@playwright/test": "^1.65.2",
-    "@types/node": "^26.6.11",
-    "typescript": "^7.0.2"
-  }
+﻿{
+    "name":  "orangehrm",
+    "version":  "1.0.0",
+    "description":  "",
+    "main":  "index.js",
+    "scripts":  {
+                    "build":  "tsc --noEmit",
+                    "test:tc-001":  "playwright test tests/tc-001-login-page-opens.spec.ts --project=chromium --workers=1 --reporter=line",
+                    "test:tc-002":  "playwright test tests/tc-002-valid-login.spec.ts --project=chromium --workers=1 --reporter=line"
+                },
+    "keywords":  [
+
+                 ],
+    "author":  "",
+    "license":  "ISC",
+    "devDependencies":  {
+                            "@playwright/test":  "^1.65.2",
+                            "@types/node":  "^26.6.11",
+                            "typescript":  "^7.0.2"
+                        }
 }

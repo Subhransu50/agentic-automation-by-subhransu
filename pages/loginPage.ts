@@ -1,4 +1,4 @@
-import { Locator, Page } from '@playwright/test';
+﻿import { Locator, Page } from '@playwright/test';
 import { LoginLocators } from '../locators/login.locators';
 import { BasePage } from './basePage';
 
@@ -26,8 +26,28 @@ export class LoginPage extends BasePage {
     return this.page.getByRole('heading', { name: this.locators.loginHeadingName });
   }
 
+  public get dashboardHeading(): Locator {
+    return this.page.getByRole('heading', { name: this.locators.dashboardHeadingName });
+  }
+
   public async open(loginUrl: string): Promise<void> {
     await this.navigate(loginUrl);
+  }
+
+  public async fillLoginFields(username: string, password: string): Promise<void> {
+    await this.usernameField.fill(username);
+    await this.passwordField.fill(password);
+  }
+
+  public async login(username: string, password: string): Promise<void> {
+    await this.fillLoginFields(username, password);
+    await this.click(this.loginButton);
+  }
+
+  public async loginWithEnter(username: string, password: string): Promise<void> {
+    await this.usernameField.fill(username);
+    await this.passwordField.fill(password);
+    await this.press(this.passwordField, 'Enter');
   }
 
   public async waitForLoginForm(): Promise<void> {

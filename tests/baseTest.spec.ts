@@ -1,10 +1,14 @@
-import { test as base, expect } from '@playwright/test';
+﻿import { test as base, expect } from '@playwright/test';
 import qaConfig from '../data/qa.config.json';
 import { LoginPage } from '../pages/loginPage';
 
 interface QaConfig {
   baseUrl: string;
   loginUrl: string;
+  credentials: {
+    username: string;
+    password: string;
+  };
 }
 
 interface TestFixtures {
